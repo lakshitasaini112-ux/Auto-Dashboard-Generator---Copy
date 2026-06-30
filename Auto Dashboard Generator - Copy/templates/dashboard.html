@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ML Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>📊 ML Dashboard</h2>
+
+        <ul>
+            <li>Dashboard</li>
+            <li>Dataset Info</li>
+            <li>Charts</li>
+            <li>Reports</li>
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <div class="header">
+            <h1>Dataset Analysis Dashboard</h1>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Rows</h3>
+                <p>{{ info.rows }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Columns</h3>
+                <p>{{ info.columns }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Missing Values</h3>
+                <p>{{ info.missing }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Duplicates</h3>
+                <p>{{ info.duplicates }}</p>
+            </div>
+
+        </div>
+
+        <h2 class="chart-title">📈 Generated Charts</h2>
+
+        <div class="graphs">
+
+            {% for img in images %}
+            <div class="graph">
+                <img src="{{ url_for('static', filename=img) }}">
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auto Dashboard Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="upload-container">
+
+    <div class="upload-card">
+
+        <h1>📊 Auto Dashboard Generator</h1>
+
+        <p>
+            Upload your CSV or Excel file and
+            instantly generate a professional dashboard.
+        </p>
+
+        <form action="/upload"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <label class="upload-area">
+
+                <input type="file"
+                       name="file"
+                       accept=".csv,.xlsx"
+                       required>
+
+                <span>
+                    📁 Drag & Drop or Click to Upload
+                </span>
+
+            </label>
+
+            <button type="submit">
+                Generate Dashboard 🚀
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
